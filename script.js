@@ -19,7 +19,7 @@ function animateTransmission(msg, log) {
   tx.style.background = "#238636";
   log.textContent += `📡 Transmitting message: "${msg}"...\n`;
 
-  const delay = Math.floor(Math.random() * 2000) + 1000; // random 1-3 sec delay
+  const delay = Math.floor(Math.random() * 2000) + 1000;
   const noiseChance = Math.random();
   const lossChance = Math.random();
 
@@ -29,26 +29,28 @@ function animateTransmission(msg, log) {
     log.textContent += `🌐 Message entering channel... (delay: ${delay / 1000}s)\n`;
   }, 1000);
 
-  setTimeout(() => {
+  setTimeout(async () => {
     ch.style.background = "#161b22";
 
-    // Simulate loss
     if (lossChance < 0.1) {
-      log.textContent += "🚫 Message lost in transmission!\n";
       rx.style.background = "#da3633";
+      log.textContent += "🚫 Message lost in transmission!\n";
+      await logFailure("Message lost in transmission!");
       setTimeout(() => (rx.style.background = "#161b22"), 1000);
       return;
     }
 
-    // Simulate noise
     let received = msg;
     if (noiseChance < 0.3) {
       received = addNoise(msg);
-      log.textContent += "⚡ Noise added during transmission!\n";
+      rx.style.background = "#da3633";
+      log.textContent += `⚡ Noise added: "${received}"\n`;
+      await logFailure(`Noise detected in message. Expected: "${msg}" Received: "${received}"`);
+    } else {
+      rx.style.background = "#238636";
+      log.textContent += `✅ Message received successfully: "${msg}"\n`;
+      await logSuccess("Message successfully received.");
     }
-
-    rx.style.background = "#da3633";
-    log.textContent += `📥 Message received: "${received}"\n`;
 
     setTimeout(() => {
       rx.style.background = "#161b22";
@@ -57,13 +59,36 @@ function animateTransmission(msg, log) {
   }, delay + 1000);
 }
 
-// helper: randomly corrupt 1–2 characters
 function addNoise(str) {
   const chars = str.split("");
   const noiseCount = Math.floor(Math.random() * 2) + 1;
   for (let i = 0; i < noiseCount; i++) {
     const index = Math.floor(Math.random() * chars.length);
-    chars[index] = String.fromCharCode(97 + Math.floor(Math.random() * 26)); // random lowercase
+    chars[index] = String.fromCharCode(97 + Math.floor(Math.random() * 26));
   }
   return chars.join("");
+}
+
+async function logSuccess(comment) {
+  await fetch("/api/logToTestRail", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ status: "pass", comment }),
+  });
+}
+
+async function logFailure(comment) {
+  await fetch("/api/logToTestRail", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ status: "fail", comment }),
+  });
+  await fetch("/api/createJiraIssue", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      summary: "Signal Transmission Error",
+      description: comment,
+    }),
+  });
 }

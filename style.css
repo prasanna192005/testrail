@@ -1,87 +1,67 @@
 body {
-  font-family: Arial, sans-serif;
-  background: #0d1117;
+  background-color: #0d1117;
   color: white;
-  text-align: center;
-  padding: 20px;
-  overflow-x: hidden;
-}
-
-h1 {
-  color: #58a6ff;
-}
-
-.system {
+  font-family: "Poppins", sans-serif;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 50px 0;
-  position: relative;
+  height: 100vh;
+  flex-direction: column;
+}
+
+.container {
+  text-align: center;
+}
+
+.network {
+  display: flex;
+  gap: 30px;
+  margin: 30px 0;
 }
 
 .block {
+  width: 120px;
+  height: 120px;
   background: #161b22;
-  border: 2px solid #58a6ff;
-  border-radius: 10px;
-  padding: 30px;
-  margin: 0 20px;
-  width: 150px;
-  height: 100px;
   display: flex;
-  align-items: center;
   justify-content: center;
-  font-weight: bold;
+  align-items: center;
+  border-radius: 15px;
   transition: 0.3s;
-  position: relative;
+  border: 2px solid #30363d;
+  font-weight: bold;
 }
 
-/* glowing animation */
-.block.active {
-  box-shadow: 0 0 20px #58a6ff;
-}
-
-/* signal line animation */
-.signal-line {
-  position: absolute;
-  top: 255px;
-  left: 180px;
-  height: 4px;
-  width: 0;
-  background: linear-gradient(90deg, #58a6ff, #f0f6fc);
+input {
+  padding: 10px;
+  width: 250px;
   border-radius: 5px;
-  transition: width 2s ease-in-out;
-}
-
-.controls input {
-  padding: 8px;
-  width: 200px;
-  margin-right: 10px;
-}
-
-.controls button {
-  padding: 8px 20px;
-  background: #58a6ff;
   border: none;
+  outline: none;
+}
+
+button {
+  padding: 10px 15px;
+  margin-left: 10px;
+  border: none;
+  background: #238636;
+  color: white;
   border-radius: 5px;
   cursor: pointer;
 }
 
-.controls button:hover {
-  background: #1f6feb;
-}
-
-.output {
-  margin-top: 30px;
-  background: #161b22;
-  padding: 20px;
-  border-radius: 10px;
-  width: 50%;
-  margin-left: auto;
-  margin-right: auto;
+.log {
   text-align: left;
+  background: #161b22;
+  border-radius: 10px;
+  padding: 15px;
+  width: 400px;
+  height: 200px;
+  overflow-y: auto;
+  border: 1px solid #30363d;
 }
 
-pre {
-  color: #c9d1d9;
-  white-space: pre-wrap;
+@keyframes pulse {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
 }
