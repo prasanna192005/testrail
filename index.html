@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signal Transmission Experiment</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Signal Transmission Simulation</h1>
+
+  <div class="system">
+    <div id="transmitter" class="block">Transmitter</div>
+    <div id="channel" class="block">Channel</div>
+    <div id="receiver" class="block">Receiver</div>
+  </div>
+
+  <div class="controls">
+    <input type="text" id="messageInput" placeholder="Enter message to send" />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <div class="output">
+    <h3>Transmission Log</h3>
+    <pre id="log"></pre>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
